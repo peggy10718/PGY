@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>世界唐氏症日 悠遊卡兌換</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
+      padding: 24px;
+      max-width: 480px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .card {
+      border: 1px solid #eee;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+    p {
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    button {
+      margin-top: 16px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+    }
+    button.primary {
+      background: #007bff;
+      color: white;
+    }
+    button.primary:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 12px;
+      font-weight: bold;
+    }
+    .status-ok { color: #28a745; }
+    .status-used { color: #dc3545; }
+    .hint {
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>世界唐氏症日 悠遊卡兌換</h1>
+    <p>感謝你來到世界唐氏症日台北車站活動 💛<br>
+       每位參加者限領一次悠遊卡。</p>
+
+    <button id="redeemBtn" class="primary">我已領取悠遊卡（已兌換）</button>
+
+    <div id="status" class="status"></div>
+     </div>
+
+  <script>
+    // 把「是否兌換」這個狀態，存在 localStorage
+    const btn = document.getElementById('redeemBtn');
+    const statusEl = document.getElementById('status');
+    const claimKey = 'dsf_redeemed_default'; // 可以理解成「這個活動的紀錄名稱」
+
+    // 檢查這支手機是否已經按過
+    function checkStatus() {
+      const redeemed = localStorage.getItem(claimKey) === '1';
+      if (redeemed) {
+        btn.disabled = true;
+        btn.textContent = '已兌換完成';
+        statusEl.textContent = '系統顯示：本手機已兌換過悠遊卡。';
+        statusEl.className = 'status status-used';
+      } else {
+        btn.disabled = false;
+        btn.textContent = '我已領取悠遊卡（已兌換）';
+        statusEl.textContent = '尚未兌換，請領到悠遊卡後再按「已兌換」。';
+        statusEl.className = 'status status-ok';
+      }
+    }
+
+    // 使用者按下「已兌換」
+    btn.addEventListener('click', function() {
+      if (confirm('請確認你已在現場拿到悠遊卡，再按下「確定」。')) {
+        localStorage.setItem(claimKey, '1'); // 把狀態寫進去
+        checkStatus();
+      }
+    });
+
+    // 頁面打開時就先檢查一次
+    checkStatus();
+  </script>
+</body>
+</html>
